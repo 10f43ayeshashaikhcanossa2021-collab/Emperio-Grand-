@@ -25,12 +25,12 @@ const PILLARS: PillarItem[] = [
   {
     id: 'pillar-stay',
     index: '01',
-    kicker: '18 Guest Rooms & Suites',
+    kicker: 'Business Class & Suites',
     title: 'Stay & Suites',
     description:
-      'Well-appointed rooms and spacious suites with rainfall showers, lounge seating, high-speed Wi-Fi, and 24-hour room service.',
+      'Air-conditioned Business Class Rooms and Suites with Wi-Fi connectivity, Smart TV, seating areas, and 24-hour room service.',
     image: HOTEL_IMAGES.roomExecutive,
-    alt: 'Hotel Emperio Grand guest room interior with warm recessed lighting',
+    alt: 'Hotel Emperio Grand Business Class Room interior with twin beds and recessed lighting',
     ctaLabel: 'Explore Stay',
     to: '/stay',
     enquiryType: 'Room & Suite Stay',
@@ -38,10 +38,10 @@ const PILLARS: PillarItem[] = [
   {
     id: 'pillar-weddings',
     index: '02',
-    kicker: '50 – 500 Banquet · Up to 800 Seating',
+    kicker: 'Indoor Air-Conditioned Venue',
     title: 'Banquet Hall',
     description:
-      'Indoor AC venue for weddings, Nikkahs, engagements, and corporate galas with HD AV, affordable per-plate catering, and in-house waiters.',
+      'Indoor AC hall for wedding celebrations, engagement ceremonies, receptions, milestone parties, and corporate conferences with catering and décor.',
     image: HOTEL_IMAGES.banquetCelebration,
     alt: 'Hotel Emperio Grand indoor banquet hall prepared for a wedding celebration',
     ctaLabel: 'Plan Event',
@@ -51,12 +51,12 @@ const PILLARS: PillarItem[] = [
   {
     id: 'pillar-dining',
     index: '03',
-    kicker: 'Rooftop Bar · Garnet Buffet ₹399*',
-    title: 'Humming Hour & Buffet',
+    kicker: 'Indoor Courtyard & Rooftop',
+    title: 'Garnet Buffet & Humming Hour',
     description:
-      'Open-air rooftop cabanas, handcrafted cocktails, and DJ evenings atop Emperio Grand—plus The Garnet Buffet with 40+ unlimited dishes.',
-    image: HOTEL_IMAGES.hummingBarNight2,
-    alt: 'Humming Hour rooftop lounge bar illuminated at night at Hotel Emperio Grand',
+      'Vegetarian and non-vegetarian buffet spreads indoors or in the open-air courtyard, plus rooftop pergola seating at Humming Hour Café.',
+    image: HOTEL_IMAGES.garnetBuffetIndoor,
+    alt: 'Guests dining inside The Garnet Buffet restaurant at Hotel Emperio Grand',
     ctaLabel: 'Explore Dining',
     to: '/dining',
     enquiryType: 'Dining & Rooftop Lounge',
@@ -64,12 +64,12 @@ const PILLARS: PillarItem[] = [
   {
     id: 'pillar-makeup',
     index: '04',
-    kicker: 'On-Site at Hotel Emperio Grand',
+    kicker: 'Inside Hotel Emperio Grand',
     title: 'Makeup Studio',
     description:
-      'Classic Elegance, Glamour Goddess, Red Carpet Ready, and Bridal Beauty artistry steps away from the celebration hall.',
+      'Bridal, reception, engagement, and family event styling appointments coordinated steps away from guest rooms and the banquet hall.',
     image: HOTEL_IMAGES.makeupBridal,
-    alt: 'Curated luxury cosmetics flatlay featuring brushes, eyeshadow palettes, foundations, and lipsticks at Emperio Makeup Studio',
+    alt: 'Cosmetics flatlay featuring brushes, eyeshadow palettes, foundations, and lipsticks at Emperio Makeup Studio',
     ctaLabel: 'Discover Services',
     to: '/experiences',
     enquiryType: 'Emperio Makeup Studio',
@@ -82,21 +82,21 @@ export function TheatricalPillars3D({ onSelectAction }: TheatricalPillars3DProps
 
   return (
     <section
-      aria-label="Signature Hospitality Realms"
+      aria-label="Signature Hotel Spaces"
       className="bg-[#171714] text-[#FFFFFF] border-t border-white/10"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-[#A58A61] mb-3">
-            Four Signature Realms
+            Hotel, Banquet &amp; Dining
           </p>
           <h2 className="font-serif text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.08] uppercase">
-            Unwind in Opulence
+            Explore Our Hotel Spaces
           </h2>
         </div>
         <p className="text-xs sm:text-sm text-[#E8E0D2]/70 max-w-md">
-          Hover or focus each vertical stage to illuminate the space and step directly inside Hotel
-          Emperio Grand.
+          Hover or select any hospitality space to preview our rooms, indoor banquet hall, dining
+          venues, and on-site studio.
         </p>
       </div>
 

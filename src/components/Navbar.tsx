@@ -10,12 +10,13 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Home', to: '/', preview: HOTEL_IMAGES.exteriorFacade, note: 'Kanpur Road Facade' },
-  { label: 'Our Story', to: '/our-story', preview: HOTEL_IMAGES.grandLobby, note: 'Sculptural Reception' },
-  { label: 'Stay', to: '/stay', preview: HOTEL_IMAGES.roomExecutive, note: '18 Rooms & Suites' },
+  { label: 'Our Story', to: '/our-story', preview: HOTEL_IMAGES.grandLobby, note: 'Sculpted Reception Atrium' },
+  { label: 'Stay', to: '/stay', preview: HOTEL_IMAGES.roomExecutive, note: 'Business Class & Suites' },
+  { label: 'Weddings & Events', to: '/weddings-events', preview: HOTEL_IMAGES.banquetCelebration, note: 'Indoor AC Banquet Hall' },
+  { label: 'Dining', to: '/dining', preview: HOTEL_IMAGES.garnetBuffetIndoor, note: 'The Garnet Buffet & Humming Hour' },
   { label: 'Experiences', to: '/experiences', preview: HOTEL_IMAGES.lobbyPortrait, note: 'Alambagh Hospitality' },
-  { label: 'Weddings & Events', to: '/weddings-events', preview: HOTEL_IMAGES.banquetCelebration, note: '200 – 500 Guests' },
-  { label: 'Dining', to: '/dining', preview: HOTEL_IMAGES.rooftopHummingHour, note: 'Café Humming Hour' },
-  { label: 'Contact', to: '/contact', preview: HOTEL_IMAGES.loungeBar, note: 'Alambagh, Lucknow' },
+  { label: 'Gallery', to: '/gallery', preview: HOTEL_IMAGES.rooftopHummingHour, note: 'Property Photography' },
+  { label: 'Contact', to: '/contact', preview: HOTEL_IMAGES.loungeBar, note: 'LDA Colony, Lucknow' },
 ];
 
 export function Navbar({ onOpenBooking }: NavbarProps) {
@@ -72,11 +73,11 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${headerSurface}`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 lg:h-20 flex items-center justify-between gap-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 h-16 lg:h-20 flex items-center justify-between gap-4 xl:gap-8">
           {/* Zone 1: Single-line Brand Wordmark with authentic crest */}
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 font-serif text-xl sm:text-2xl tracking-[0.06em] font-medium whitespace-nowrap shrink-0 transition-opacity hover:opacity-85"
+            className="inline-flex items-center gap-2 font-serif text-lg sm:text-xl xl:text-2xl tracking-[0.05em] font-medium whitespace-nowrap shrink-0 transition-opacity hover:opacity-85"
           >
             <img
               src={HOTEL_IMAGES.logo}
@@ -90,7 +91,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           {/* Zone 2: Clean single-line navigation links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] tracking-[0.04em] font-medium"
+            className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-[11px] xl:text-[13px] tracking-[0.04em] font-medium"
           >
             {NAV_LINKS.map((item) => {
               const isActive = location.pathname === item.to;
@@ -126,13 +127,13 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenBooking}
-              className={`hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-[0.12em] uppercase font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`hidden sm:inline-flex items-center gap-2 px-4 xl:px-5 py-2 xl:py-2.5 text-[11px] xl:text-xs tracking-[0.12em] uppercase font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                 isLightPageTop
                   ? 'bg-[#171714] text-[#E8E0D2] hover:bg-[#A58A61] hover:text-[#171714]'
                   : 'border border-[#A58A61]/75 bg-[#171714]/50 text-[#FFFFFF] hover:bg-[#A58A61] hover:text-[#171714] hover:border-[#A58A61]'
               }`}
             >
-              <span>Book Now</span>
+              <span>Book / Enquire</span>
             </button>
 
             <button
@@ -182,8 +183,8 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
               </button>
             </div>
 
-            <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-10 items-center flex-1">
-              <nav aria-label="Full Screen Navigation" className="md:col-span-7 flex flex-col gap-2">
+            <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-10 items-center flex-1">
+              <nav aria-label="Full Screen Navigation" className="md:col-span-7 flex flex-col gap-1.5">
                 {NAV_LINKS.map((item, idx) => {
                   const isActive = location.pathname === item.to;
                   return (
@@ -191,14 +192,14 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                       key={item.to}
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.04 * idx, duration: 0.3 }}
+                      transition={{ delay: 0.03 * idx, duration: 0.3 }}
                       onMouseEnter={() => setHoveredLinkIndex(idx)}
                       onFocus={() => setHoveredLinkIndex(idx)}
                     >
                       <Link
                         to={item.to}
                         onClick={() => setDrawerOpen(false)}
-                        className={`flex items-baseline justify-between py-3 border-b border-white/10 font-serif text-3xl sm:text-4xl tracking-wide transition-colors ${
+                        className={`flex items-baseline justify-between py-2.5 border-b border-white/10 font-serif text-2xl sm:text-3xl tracking-wide transition-colors ${
                           isActive ? 'text-[#A58A61]' : 'text-[#E8E0D2] hover:text-[#FFFFFF]'
                         }`}
                       >
@@ -245,7 +246,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                 }}
                 className="w-full py-3.5 px-6 bg-[#A58A61] text-[#171714] text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Book Now</span>
+                <span>Book / Enquire</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
               <div className="text-xs text-[#786B5D] flex flex-wrap items-center justify-between gap-2">

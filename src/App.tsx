@@ -22,6 +22,9 @@ const WeddingsPage = lazy(() =>
 const DiningPage = lazy(() =>
   import('./pages/SubPages').then((m) => ({ default: m.DiningPage })),
 );
+const GalleryPage = lazy(() =>
+  import('./pages/SubPages').then((m) => ({ default: m.GalleryPage })),
+);
 const ContactPage = lazy(() =>
   import('./pages/SubPages').then((m) => ({ default: m.ContactPage })),
 );
@@ -38,44 +41,49 @@ interface RouteMeta {
 
 const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
-    title: 'Hotel Emperio Grand & Banquet Hall | Lucknow Luxury Hospitality',
+    title: 'Hotel Emperio Grand & Banquet Hall | Lucknow Hospitality',
     description:
-      'Discover Hotel Emperio Grand & Banquet Hall on Kanpur Road, Lucknow. Refined stays, grand weddings and events, and rooftop dining at Café Humming Hour.',
+      'Hotel Emperio Grand & Banquet Hall on Kanpur Road, LDA Colony, Lucknow. Business Class Rooms & Suites, indoor banquet hall, The Garnet Buffet, and Humming Hour Rooftop Café.',
   },
   '/our-story': {
-    title: 'Our Story | Hotel Emperio Grand, Lucknow',
+    title: 'Our Story | Hotel Emperio Grand & Banquet Hall, Lucknow',
     description:
-      'Explore the hospitality heritage of Hotel Emperio Grand & Banquet Hall in Alambagh, Kanpur Road, Lucknow — 18 rooms, indoor banquet hall, and rooftop dining.',
+      'Learn about Hotel Emperio Grand & Banquet Hall at Plot No. 16, Kanpur Road, Sector B, Bargawan, LDA Colony, Lucknow—combining stays, banquet celebrations, and dining.',
   },
   '/stay': {
-    title: 'Rooms & Suites | Hotel Emperio Grand, Lucknow',
+    title: 'Business Class Rooms & Suites | Hotel Emperio Grand, Lucknow',
     description:
-      'Composed guest rooms and suites in Alambagh, Lucknow featuring 24-hour room service, high-speed Wi-Fi, and restful interior calm.',
+      'Explore Business Class Rooms and Suites at Hotel Emperio Grand, Lucknow with 12:00 PM check-in, 11:00 AM check-out, Wi-Fi, air conditioning, and room service.',
   },
   '/experiences': {
-    title: 'Experiences & Facilities | Hotel Emperio Grand, Lucknow',
+    title: 'Experiences & Spaces | Hotel Emperio Grand, Lucknow',
     description:
-      'Explore architectural spaces, 24-hour concierge hospitality, valet arrival, and Emperio Makeup Studio inside Hotel Emperio Grand, Lucknow.',
+      'Discover our reception atrium, guest accommodation, banquet hall, Humming Hour Rooftop Café, and on-site Emperio Makeup Studio on Kanpur Road, Lucknow.',
   },
   '/weddings-events': {
     title: 'Weddings & Banquet Hall | Hotel Emperio Grand, Lucknow',
     description:
-      'Host unforgettable Lucknow weddings, engagements, receptions, and corporate events for 50 to 500 guests inside our air-conditioned banquet hall.',
+      'Plan weddings, engagements, receptions, birthday parties, anniversaries, and corporate conferences at Hotel Emperio Grand & Banquet Hall in Alambagh, Lucknow.',
   },
   '/dining': {
-    title: 'Dining & Café Humming Hour | Hotel Emperio Grand, Lucknow',
+    title: 'The Garnet Buffet & Humming Hour Rooftop Café | Hotel Emperio Grand',
     description:
-      'Dine under the stars at Café Humming Hour rooftop lounge or enjoy 40+ unlimited dishes at The Garnet Buffet in Hotel Emperio Grand, Lucknow.',
+      'Explore indoor and courtyard dining at The Garnet Buffet and open-air terrace seating at Humming Hour Rooftop Café inside Hotel Emperio Grand, Lucknow.',
+  },
+  '/gallery': {
+    title: 'Photo Gallery | Hotel Emperio Grand & Banquet Hall, Lucknow',
+    description:
+      'Browse authentic property photographs of Hotel Emperio Grand interiors, reception, rooms, banquet hall, wedding decorations, restaurant, and rooftop café.',
   },
   '/contact': {
-    title: 'Reservations & Contact | Hotel Emperio Grand, Lucknow',
+    title: 'Contact & Enquiries | Hotel Emperio Grand & Banquet Hall, Lucknow',
     description:
-      'Reach Hotel Emperio Grand & Banquet Hall in Alambagh, Kanpur Road, Lucknow for room bookings, banquet enquiries, and table reservations.',
+      'Enquire directly with Hotel Emperio Grand & Banquet Hall at Plot No. 16, Kanpur Road, Lucknow for room bookings, wedding events, and dining reservations.',
   },
   '/privacy-policy': {
-    title: 'Privacy Policy | Hotel Emperio Grand, Lucknow',
+    title: 'Privacy Policy | Hotel Emperio Grand & Banquet Hall, Lucknow',
     description:
-      'Read how Hotel Emperio Grand & Banquet Hall protects guest reservation records and personal contact details.',
+      'Read how Hotel Emperio Grand & Banquet Hall handles guest enquiry records and personal contact details.',
   },
 };
 
@@ -170,6 +178,7 @@ function AppShell() {
                 element={<WeddingsPage onOpenBooking={openBookingDrawer} />}
               />
               <Route path="/dining" element={<DiningPage onOpenBooking={openBookingDrawer} />} />
+              <Route path="/gallery" element={<GalleryPage onOpenBooking={openBookingDrawer} />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
               <Route path="*" element={<HomePage onOpenBooking={openBookingDrawer} />} />

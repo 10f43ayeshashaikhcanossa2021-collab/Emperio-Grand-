@@ -90,17 +90,19 @@ export function IntroductionSection() {
 
               <div className="space-y-4 text-[15px] sm:text-base leading-[1.75] text-[#171714]/85 max-w-prose">
                 <p>
-                  Positioned along Kanpur Road in LDA Colony, Alambagh,{' '}
+                  Located at Plot No. 16, Kanpur Road, Sector B, Bargawan, LDA Colony—adjacent to
+                  Phoenix United Mall in Alambagh—{' '}
                   <strong className="font-medium text-[#171714]">
                     Hotel Emperio Grand &amp; Banquet Hall
                   </strong>{' '}
-                  is crafted as an intimate sanctuary in Lucknow—where unhurried hospitality meets
-                  warm architectural spaces.
+                  brings together guest accommodation, event celebrations, and dining under one
+                  Lucknow address.
                 </p>
                 <p>
-                  With 18 thoughtfully appointed guest rooms and suites, an expansive indoor
-                  banquet hall built for grand gatherings, and the open-air rooftop ambiance of Café
-                  Humming Hour, every arrival is met with quiet attentiveness and effortless poise.
+                  Offering Business Class Rooms and Suites, an air-conditioned indoor banquet hall
+                  for weddings, engagements, and corporate gatherings, The Garnet Buffet restaurant,
+                  and open-air seating at Humming Hour Rooftop Café, every guest and host is supported
+                  by our front desk team.
                 </p>
               </div>
             </motion.div>

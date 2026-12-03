@@ -24,9 +24,27 @@ const ALLOWED_ENQUIRY_TYPES = new Set([
   'Corporate Events',
   'Dining & Rooftop Lounge',
   'The Garnet Buffet',
+  'Humming Hour Rooftop Café',
   'Emperio Makeup Studio',
   'General Enquiry',
 ]);
+
+const ALLOWED_DETAIL_KEYS: Array<{ key: string; label: string; maxLen: number }> = [
+  { key: 'roomCategory', label: 'Room Category', maxLen: 80 },
+  { key: 'checkInDate', label: 'Check-In Date', maxLen: 24 },
+  { key: 'checkOutDate', label: 'Check-Out Date', maxLen: 24 },
+  { key: 'adults', label: 'Adults', maxLen: 12 },
+  { key: 'children', label: 'Children', maxLen: 12 },
+  { key: 'eventType', label: 'Event Type', maxLen: 80 },
+  { key: 'eventDate', label: 'Event Date', maxLen: 24 },
+  { key: 'guestCount', label: 'Expected Guests', maxLen: 40 },
+  { key: 'foodPreference', label: 'Food Preference', maxLen: 80 },
+  { key: 'decorationRequirements', label: 'Decoration Requirements', maxLen: 240 },
+  { key: 'diningVenue', label: 'Dining Venue / Purpose', maxLen: 80 },
+  { key: 'reservationDate', label: 'Preferred Date', maxLen: 24 },
+  { key: 'partySize', label: 'Party Size', maxLen: 24 },
+  { key: 'seatingPreference', label: 'Seating Preference', maxLen: 60 },
+];
 
 // Ensure SQLite data directory exists & initialize schema
 const dataDir = path.resolve(__dirname, 'data');
@@ -45,6 +63,7 @@ db.exec(`
     phone TEXT NOT NULL,
     enquiry_type TEXT NOT NULL,
     message TEXT NOT NULL,
+    details_json TEXT,
     source_page TEXT,
     email_delivery_status TEXT NOT NULL,
     email_provider_note TEXT,
@@ -55,6 +74,12 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_enquiries_email ON enquiries (email);
 `);
 
+// Safe migration if database was initialized before details_json column existed
+const tableColumns = db.prepare(`PRAGMA table_info(enquiries)`).all() as Array<{ name: string }>;
+if (!tableColumns.some((col) => col.name === 'details_json')) {
+  db.exec(`ALTER TABLE enquiries ADD COLUMN details_json TEXT`);
+}
+
 const insertEnquiryStmt = db.prepare(`
   INSERT INTO enquiries (
     reference_code,
@@ -63,12 +88,13 @@ const insertEnquiryStmt = db.prepare(`
     phone,
     enquiry_type,
     message,
+    details_json,
     source_page,
     email_delivery_status,
     email_provider_note,
     ip_hash,
     created_at
-  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `);
 
 const updateDeliveryStmt = db.prepare(`
@@ -80,7 +106,7 @@ const updateDeliveryStmt = db.prepare(`
 const findRecentDuplicateStmt = db.prepare(`
   SELECT reference_code, created_at
   FROM enquiries
-  WHERE email = ? AND enquiry_type = ? AND message = ?
+  WHERE email = ? AND enquiry_type = ? AND message = ? AND COALESCE(details_json, '') = ?
   ORDER BY id DESC
   LIMIT 1
 `);
@@ -151,6 +177,7 @@ async function sendEnquiryNotification(payload: {
   phone: string;
   enquiryType: string;
   message: string;
+  details: Record<string, string>;
   sourcePage: string;
   createdAt: string;
 }): Promise<{
@@ -164,6 +191,14 @@ async function sendEnquiryNotification(payload: {
   );
   const safeReplyTo = stripHeaderBreaks(payload.email);
 
+  const detailLines: Array<{ label: string; value: string }> = [];
+  for (const spec of ALLOWED_DETAIL_KEYS) {
+    const val = payload.details[spec.key];
+    if (val) {
+      detailLines.push({ label: spec.label, value: val });
+    }
+  }
+
   const textBody = [
     `New Guest Enquiry — Hotel Emperio Grand & Banquet Hall`,
     `Reference: ${payload.referenceCode}`,
@@ -174,13 +209,23 @@ async function sendEnquiryNotification(payload: {
     `Phone: ${payload.phone}`,
     `Email: ${payload.email}`,
     `Enquiry Type: ${payload.enquiryType}`,
+    ...(detailLines.length > 0
+      ? [``, ...detailLines.map((d) => `${d.label}: ${d.value}`)]
+      : []),
     ``,
-    `Message:`,
+    `Additional Message:`,
     payload.message,
   ].join('\n');
 
+  const detailRowsHtml = detailLines
+    .map(
+      (d) =>
+        `<tr><td style="padding: 8px 0; color: #786B5D; width: 170px;">${escapeHtml(d.label)}</td><td style="padding: 8px 0;">${escapeHtml(d.value)}</td></tr>`,
+    )
+    .join('');
+
   const htmlBody = `
-    <div style="font-family: Georgia, serif; max-width: 600px; color: #171714; padding: 24px; background: #F5F1EA; border: 1px solid #A58A61;">
+    <div style="font-family: Georgia, serif; max-width: 620px; color: #171714; padding: 24px; background: #F5F1EA; border: 1px solid #A58A61;">
       <p style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #786B5D; margin: 0 0 8px;">
         Hotel Emperio Grand &amp; Banquet Hall · Lucknow
       </p>
@@ -188,14 +233,15 @@ async function sendEnquiryNotification(payload: {
         New Enquiry · ${escapeHtml(payload.referenceCode)}
       </h2>
       <table style="width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 14px;">
-        <tr><td style="padding: 8px 0; color: #786B5D; width: 130px;">Guest Name</td><td style="padding: 8px 0;"><strong>${escapeHtml(payload.name)}</strong></td></tr>
+        <tr><td style="padding: 8px 0; color: #786B5D; width: 170px;">Guest Name</td><td style="padding: 8px 0;"><strong>${escapeHtml(payload.name)}</strong></td></tr>
         <tr><td style="padding: 8px 0; color: #786B5D;">Phone</td><td style="padding: 8px 0;">${escapeHtml(payload.phone)}</td></tr>
         <tr><td style="padding: 8px 0; color: #786B5D;">Email</td><td style="padding: 8px 0;">${escapeHtml(payload.email)}</td></tr>
         <tr><td style="padding: 8px 0; color: #786B5D;">Enquiry Type</td><td style="padding: 8px 0;">${escapeHtml(payload.enquiryType)}</td></tr>
+        ${detailRowsHtml}
         <tr><td style="padding: 8px 0; color: #786B5D;">Submitted</td><td style="padding: 8px 0;">${escapeHtml(payload.createdAt)}</td></tr>
       </table>
       <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(23,23,20,0.15); font-family: sans-serif; font-size: 14px; line-height: 1.6;">
-        <p style="color: #786B5D; margin: 0 0 6px; font-size: 12px; text-transform: uppercase;">Message</p>
+        <p style="color: #786B5D; margin: 0 0 6px; font-size: 12px; text-transform: uppercase;">Additional Message</p>
         <p style="margin: 0; white-space: pre-wrap;">${escapeHtml(payload.message)}</p>
       </div>
     </div>
@@ -378,6 +424,21 @@ async function createServer() {
     const sourcePage =
       typeof body.sourcePage === 'string' ? stripHeaderBreaks(body.sourcePage).slice(0, 120) : '/';
 
+    // Extract & sanitize optional structured fields for Room, Banquet Event, and Restaurant enquiries
+    const sanitizedDetails: Record<string, string> = {};
+    if (body.details && typeof body.details === 'object' && !Array.isArray(body.details)) {
+      const detailInput = body.details as Record<string, unknown>;
+      for (const spec of ALLOWED_DETAIL_KEYS) {
+        const rawVal = detailInput[spec.key];
+        if (typeof rawVal === 'string') {
+          const cleanVal = stripHeaderBreaks(rawVal).slice(0, spec.maxLen);
+          if (cleanVal.length > 0) {
+            sanitizedDetails[spec.key] = cleanVal;
+          }
+        }
+      }
+    }
+
     const fieldErrors: Record<string, string> = {};
 
     if (rawName.length < 2 || rawName.length > 100) {
@@ -398,7 +459,26 @@ async function createServer() {
       fieldErrors.enquiryType = 'Please choose a valid enquiry category.';
     }
 
-    if (rawMessage.length < 10 || rawMessage.length > 2000) {
+    // Optional date sanity check for Room Stay enquiries
+    if (sanitizedDetails.checkInDate && sanitizedDetails.checkOutDate) {
+      const inTs = Date.parse(sanitizedDetails.checkInDate);
+      const outTs = Date.parse(sanitizedDetails.checkOutDate);
+      if (Number.isFinite(inTs) && Number.isFinite(outTs) && outTs <= inTs) {
+        fieldErrors.checkOutDate = 'Check-out date must be after the check-in date.';
+      }
+    }
+
+    // Message minimum length: 10 chars normally, or optional if rich structured Banquet/Room details provided (allow 3+ chars if details present, else 10+)
+    const hasRichDetails = Object.keys(sanitizedDetails).length >= 2;
+    const minMsgLen = hasRichDetails ? 0 : 10;
+    const effectiveMessage =
+      rawMessage.length > 0
+        ? rawMessage
+        : hasRichDetails
+          ? 'Structured reservation / event enquiry submitted.'
+          : '';
+
+    if (effectiveMessage.length < minMsgLen || effectiveMessage.length > 2000) {
       fieldErrors.message = 'Please enter a message between 10 and 2000 characters.';
     }
 
@@ -410,10 +490,15 @@ async function createServer() {
       });
     }
 
+    const detailsJson = Object.keys(sanitizedDetails).length > 0 ? JSON.stringify(sanitizedDetails) : '';
+
     // Spam check 3: prevent exact duplicate burst within 2 minutes
-    const existingDup = findRecentDuplicateStmt.get(rawEmail, rawType, rawMessage) as
-      | { reference_code: string; created_at: string }
-      | undefined;
+    const existingDup = findRecentDuplicateStmt.get(
+      rawEmail,
+      rawType,
+      effectiveMessage,
+      detailsJson,
+    ) as { reference_code: string; created_at: string } | undefined;
     if (existingDup) {
       const ageMs = Date.now() - Date.parse(existingDup.created_at);
       if (Number.isFinite(ageMs) && ageMs >= 0 && ageMs < 120_000) {
@@ -434,7 +519,8 @@ async function createServer() {
         rawEmail,
         rawPhone,
         rawType,
-        rawMessage,
+        effectiveMessage,
+        detailsJson || null,
         sourcePage,
         'pending_email',
         'recorded',
@@ -455,7 +541,8 @@ async function createServer() {
       email: rawEmail,
       phone: rawPhone,
       enquiryType: rawType,
-      message: rawMessage,
+      message: effectiveMessage,
+      details: sanitizedDetails,
       sourcePage,
       createdAt,
     });

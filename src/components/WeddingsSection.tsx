@@ -17,25 +17,25 @@ const PILLAR_IMAGES: Record<string, { src: string; alt: string; caption: string 
     alt: 'Hotel Emperio Grand indoor banquet hall prepared with white and gold wedding seating and floral stage',
     caption: 'Hotel Emperio Grand Banquet Hall — Wedding & Reception Setup',
   },
-  'banquet-hall': {
-    src: HOTEL_IMAGES.banquetHall,
-    alt: 'Hotel Emperio Grand Sapphire Banquet Hall seating and circular illuminated ceiling',
-    caption: 'Hotel Emperio Grand, Alambagh — Air-Conditioned Indoor Banquet Hall',
-  },
   engagements: {
     src: HOTEL_IMAGES.engagementCeremony,
-    alt: 'Traditional engagement ceremony hosted at Hotel Emperio Grand Lucknow',
-    caption: 'Hotel Emperio Grand — Engagement & Traditional Ritual Celebrations',
+    alt: 'Traditional engagement ceremony hosted inside Hotel Emperio Grand Lucknow',
+    caption: 'Hotel Emperio Grand — Engagement Ceremonies & Pre-Wedding Functions',
   },
-  parties: {
-    src: HOTEL_IMAGES.rooftopHummingHour,
-    alt: 'Café Humming Hour rooftop lounge setup for evening parties and milestone gatherings',
-    caption: 'Café Humming Hour & Banquet Spaces — Evening Celebrations',
+  milestones: {
+    src: HOTEL_IMAGES.banquetStage,
+    alt: 'Decorated indoor banquet celebration stage inside Hotel Emperio Grand',
+    caption: 'Hotel Emperio Grand — Birthday Parties & Anniversary Celebrations',
   },
   corporate: {
-    src: HOTEL_IMAGES.grandLobby,
-    alt: 'Hotel Emperio Grand Lucknow lobby and executive hospitality welcome',
-    caption: 'Hotel Emperio Grand — Corporate & Executive Event Hosting',
+    src: HOTEL_IMAGES.banquetHall,
+    alt: 'Hotel Emperio Grand indoor air-conditioned hall prepared for corporate conferences and seminars',
+    caption: 'Hotel Emperio Grand — Corporate Events, Conferences & Seminars',
+  },
+  'catering-decor': {
+    src: HOTEL_IMAGES.floralDetail,
+    alt: 'Fresh rose floral centerpieces and event decor inside Hotel Emperio Grand',
+    caption: 'Hotel Emperio Grand — In-House Catering & Decoration Arrangements',
   },
 };
 
@@ -90,10 +90,10 @@ export function WeddingsSection({ onPlanEvent }: WeddingsSectionProps) {
             </TiltCard3D>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#E8E0D2]/70">
               <span className="font-serif italic">
-                Fig. 03 — Grand Banquet Hall · Indoor Air-Conditioned Celebration Setting
+                Fig. 03 — Indoor Air-Conditioned Banquet Hall · Kanpur Road, Lucknow
               </span>
-              <span className="uppercase tracking-[0.16em] text-[#A58A61] tabular-nums">
-                50 – 500 Banquet Guests · Up to 800 Engagement Seating
+              <span className="uppercase tracking-[0.16em] text-[#A58A61]">
+                Seating Capacity Confirmed by Event Desk
               </span>
             </div>
           </div>
@@ -106,52 +106,52 @@ export function WeddingsSection({ onPlanEvent }: WeddingsSectionProps) {
             className="lg:col-span-5 flex flex-col justify-center"
           >
             <p className="text-xs uppercase tracking-[0.22em] text-[#A58A61] mb-4">
-              03 · Weddings &amp; Celebrations
+              03 · Banquets, Weddings &amp; Events
             </p>
             <h2 className="font-serif text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.06] text-[#FFFFFF] uppercase text-balance">
-              A Grand Space for Grand Celebrations
+              Celebrations &amp; Gatherings Under One Roof
             </h2>
             <p className="mt-5 font-serif italic text-lg sm:text-xl leading-relaxed text-[#E8E0D2]/95">
-              Celebrate your most memorable moments in an elegant setting.
+              Weddings, engagements, milestone dinners, and corporate seminars in Alambagh.
             </p>
 
             <div className="w-16 h-[1px] bg-[#A58A61] my-7" />
 
             <p className="text-[15px] leading-[1.75] text-[#E8E0D2]/80 max-w-prose">
-              Designed for intimate wedding rituals, vibrant sangeets, cultural receptions,
-              milestone parties, and corporate summits in Alambagh—complete with affordable
-              per-plate catering, dedicated in-house waiters, cutting-edge audiovisuals, and
-              valet-assisted on-site parking.
+              Our indoor air-conditioned banquet hall along Kanpur Road accommodates wedding
+              celebrations, engagement ceremonies, receptions, birthday parties, anniversaries, and
+              corporate conferences—complete with coordinated catering, floral decoration
+              arrangements, and adjacent rooms for travelling family guests.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => onPlanEvent(activePillar.title)}
+                className="inline-flex items-center gap-3 px-7 py-4 bg-[#A58A61] text-[#171714] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#E8E0D2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Plan Your Event</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+
               {location.pathname === '/weddings-events' ? (
                 <button
                   type="button"
                   onClick={scrollToBanquetPillars}
-                  className="inline-flex items-center gap-3 px-7 py-4 bg-[#A58A61] text-[#171714] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#E8E0D2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-4 border border-white/25 text-[#E8E0D2] text-xs uppercase tracking-[0.14em] hover:border-[#A58A61] hover:text-[#A58A61] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span>Explore Our Banquets</span>
+                  <span>Explore Formats</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               ) : (
                 <Link
                   to="/weddings-events"
-                  className="inline-flex items-center gap-3 px-7 py-4 bg-[#A58A61] text-[#171714] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#E8E0D2] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-6 py-4 border border-white/25 text-[#E8E0D2] text-xs uppercase tracking-[0.14em] hover:border-[#A58A61] hover:text-[#A58A61] transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Explore Our Banquets</span>
+                  <span>Weddings &amp; Event Form</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               )}
-
-              <button
-                type="button"
-                onClick={() => onPlanEvent(activePillar.title)}
-                className="inline-flex items-center gap-2 px-6 py-4 border border-white/25 text-[#E8E0D2] text-xs uppercase tracking-[0.14em] hover:border-[#A58A61] hover:text-[#A58A61] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Plan Your Event</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
             </div>
           </motion.div>
         </div>
@@ -160,10 +160,10 @@ export function WeddingsSection({ onPlanEvent }: WeddingsSectionProps) {
         <div id="banquet-pillars" className="pt-16 lg:pt-20 scroll-mt-24">
           <div className="mb-10">
             <p className="text-xs uppercase tracking-[0.2em] text-[#A58A61] mb-2">
-              Curated Celebration Formats
+              Banquet Services &amp; Event Formats
             </p>
             <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#FFFFFF]">
-              Every Occasion, Tailored Down to the Plate
+              Hosted With Custom Catering &amp; Event Décor
             </h3>
           </div>
 
@@ -195,8 +195,8 @@ export function WeddingsSection({ onPlanEvent }: WeddingsSectionProps) {
                 <p className="text-xs font-serif italic text-[#E8E0D2]/90">
                   {activeMedia.caption}
                 </p>
-                <span className="text-xs uppercase tracking-[0.18em] text-[#A58A61] tabular-nums">
-                  Capacity: 50 – 500 Banquet Guests
+                <span className="text-xs uppercase tracking-[0.18em] text-[#A58A61]">
+                  Custom Seating Layouts · Confirmed On Enquiry
                 </span>
               </div>
             </div>
@@ -223,7 +223,7 @@ export function WeddingsSection({ onPlanEvent }: WeddingsSectionProps) {
                       >
                         {pillar.index}
                       </span>
-                      <span className="font-serif text-2xl sm:text-3xl tracking-wide">
+                      <span className="font-serif text-xl sm:text-2xl xl:text-[1.7rem] tracking-wide">
                         {pillar.title}
                       </span>
                     </div>
@@ -249,7 +249,7 @@ export function WeddingsSection({ onPlanEvent }: WeddingsSectionProps) {
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className="border border-white/15 bg-[#21201C] p-7 sm:p-10"
                 >
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#A58A61] mb-3 tabular-nums">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#A58A61] mb-3">
                     {activePillar.capacityNote}
                   </p>
                   <h4 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF] mb-5">
@@ -282,7 +282,7 @@ export function WeddingsSection({ onPlanEvent }: WeddingsSectionProps) {
                       to="/weddings-events"
                       className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#E8E0D2] hover:text-[#A58A61] transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>Weddings Overview</span>
+                      <span>Event Enquiry Form</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

@@ -6,9 +6,10 @@ const FOOTER_NAV = [
   { label: 'Home', to: '/' },
   { label: 'Our Story', to: '/our-story' },
   { label: 'Stay', to: '/stay' },
-  { label: 'Experiences', to: '/experiences' },
   { label: 'Weddings & Events', to: '/weddings-events' },
   { label: 'Dining', to: '/dining' },
+  { label: 'Experiences', to: '/experiences' },
+  { label: 'Gallery', to: '/gallery' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -25,8 +26,8 @@ export function Footer() {
               {HOTEL_CONTACT.brandName}
             </Link>
             <p className="text-sm text-[#E8E0D2]/75 leading-relaxed max-w-sm">
-              {HOTEL_CONTACT.fullName} — an intimate Lucknow destination for refined stays,
-              memorable weddings, and rooftop dining above Kanpur Road.
+              {HOTEL_CONTACT.fullName} — Business Class Rooms &amp; Suites, indoor banquet hall
+              celebrations, The Garnet Buffet, and Humming Hour Rooftop Café on Kanpur Road, Lucknow.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-6 text-xs uppercase tracking-[0.14em]">
               {HOTEL_CONTACT.socials.map((social) => (
@@ -47,7 +48,7 @@ export function Footer() {
           {/* Navigation Column */}
           <div className="md:col-span-3">
             <p className="text-xs uppercase tracking-[0.18em] text-[#A58A61] mb-5">Navigation</p>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {FOOTER_NAV.map((item) => (
                 <li key={item.to}>
                   <Link
@@ -68,6 +69,8 @@ export function Footer() {
               {HOTEL_CONTACT.addressLine1}
               <br />
               {HOTEL_CONTACT.addressLine2}
+              <br />
+              <span className="text-xs text-[#786B5D]">{HOTEL_CONTACT.landmarkNote}</span>
             </address>
 
             <div className="space-y-2">
@@ -88,6 +91,9 @@ export function Footer() {
                 </a>
               </p>
               <p className="text-xs text-[#786B5D] pt-1">
+                Check-In {HOTEL_CONTACT.checkIn} &middot; Check-Out {HOTEL_CONTACT.checkOut}
+              </p>
+              <p className="text-xs text-[#786B5D]">
                 Makeup Studio:{' '}
                 <a
                   href={HOTEL_CONTACT.studioPhoneHref}
@@ -98,14 +104,23 @@ export function Footer() {
               </p>
             </div>
 
-            <div>
+            <div className="flex flex-wrap items-center gap-5">
               <a
                 href={HOTEL_CONTACT.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#A58A61] hover:text-[#FFFFFF] transition-colors"
               >
-                <span>View on Google Maps</span>
+                <span>Google Maps</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={HOTEL_CONTACT.whatsappBaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#E8E0D2]/85 hover:text-[#A58A61] transition-colors"
+              >
+                <span>WhatsApp Desk</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>

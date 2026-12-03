@@ -17,11 +17,11 @@ const WeddingsSection = lazy(() =>
 const DiningSection = lazy(() =>
   import('../components/DiningSection').then((m) => ({ default: m.DiningSection })),
 );
+const HummingHourSection = lazy(() =>
+  import('../components/HummingHourSection').then((m) => ({ default: m.HummingHourSection })),
+);
 const GallerySection = lazy(() =>
   import('../components/GallerySection').then((m) => ({ default: m.GallerySection })),
-);
-const EmperioDayTimeline3D = lazy(() =>
-  import('../components/EmperioDayTimeline3D').then((m) => ({ default: m.EmperioDayTimeline3D })),
 );
 const LuxuryAmbienceSection = lazy(() =>
   import('../components/LuxuryAmbienceSection').then((m) => ({ default: m.LuxuryAmbienceSection })),
@@ -74,7 +74,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
     >
       <HeroSection
         onExplore={() => scrollToSection('introduction')}
-        onBookStay={() => onOpenBooking('Room & Suite Stay', 'Reserve Your Stay')}
+        onBookStay={() => onOpenBooking('Room & Suite Stay', 'Room & Suite Stay Enquiry')}
       />
 
       <TheatricalPillars3D
@@ -101,7 +101,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
             setSectionEnquiryType('Room & Suite Stay');
             onOpenBooking(
               'Room & Suite Stay',
-              roomTitle ? `Enquire — ${roomTitle}` : 'Reserve Your Stay',
+              roomTitle ? `Enquire — ${roomTitle}` : 'Room & Suite Stay Enquiry',
             );
           }}
         />
@@ -111,9 +111,9 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         <WeddingsSection
           onPlanEvent={(eventTitle) => {
             const category: EnquiryCategory =
-              eventTitle === 'Corporate Events'
+              eventTitle && eventTitle.includes('Corporate')
                 ? 'Corporate Events'
-                : eventTitle === 'Engagement Ceremonies' || eventTitle === 'Parties & Milestones'
+                : eventTitle && eventTitle.includes('Engagement')
                   ? 'Engagement & Social Parties'
                   : 'Weddings & Banquet Hall';
             setSectionEnquiryType(category);
@@ -125,25 +125,23 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       <Suspense fallback={<SectionFallback tone="ivory" />}>
         <DiningSection
           onReserveTable={(venueName) => {
-            const category: EnquiryCategory =
-              venueName === 'The Garnet Buffet' ? 'The Garnet Buffet' : 'Dining & Rooftop Lounge';
-            setSectionEnquiryType(category);
-            onOpenBooking(category, venueName || 'Humming Hour & Garnet Buffet');
+            setSectionEnquiryType('The Garnet Buffet');
+            onOpenBooking('The Garnet Buffet', venueName || 'The Garnet Buffet & Restaurant');
+          }}
+        />
+      </Suspense>
+
+      <Suspense fallback={<SectionFallback tone="cream" />}>
+        <HummingHourSection
+          onEnquireRooftop={() => {
+            setSectionEnquiryType('Humming Hour Rooftop Café');
+            onOpenBooking('Humming Hour Rooftop Café', 'Humming Hour Rooftop Café');
           }}
         />
       </Suspense>
 
       <Suspense fallback={<SectionFallback tone="dark" />}>
         <GallerySection />
-      </Suspense>
-
-      <Suspense fallback={<SectionFallback tone="dark" />}>
-        <EmperioDayTimeline3D
-          onEnquireChapter={(category, heading) => {
-            setSectionEnquiryType(category);
-            onOpenBooking(category, `Enquire — ${heading}`);
-          }}
-        />
       </Suspense>
 
       <Suspense fallback={<SectionFallback tone="dark" />}>

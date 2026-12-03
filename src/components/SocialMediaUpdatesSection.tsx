@@ -198,7 +198,7 @@ export function SocialMediaUpdatesSection({ onEnquireFromPost }: SocialMediaUpda
                     type="button"
                     tabIndex={isDuplicate ? -1 : 0}
                     onClick={() => setSelectedPost(item)}
-                    className="group w-full h-full text-left flex flex-col rounded-2xl overflow-hidden bg-[#F5F1EA] border border-[#171714]/15 shadow-lg hover:shadow-2xl transition-shadow duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A58A61]"
+                    className="group w-full h-full text-left flex flex-col rounded-none overflow-hidden bg-[#F5F1EA] border border-[#171714]/15 shadow-lg hover:shadow-2xl transition-shadow duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#A58A61]"
                   >
                     {/* Upper Visual Portrait Stage */}
                     <div className="relative w-full aspect-[4/3] bg-[#171714] overflow-hidden">

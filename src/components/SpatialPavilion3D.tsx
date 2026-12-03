@@ -18,29 +18,29 @@ const STATION_META: Record<
   { highlight: string; category: EnquiryCategory; ctaText: string }
 > = {
   facade: {
-    highlight: 'Plot No. 16, Sector B · Kanpur Road Valet Arrival',
+    highlight: 'Plot No. 16, Kanpur Road · Bargawan, LDA Colony',
     category: 'General Enquiry',
     ctaText: 'Enquire & Directions',
   },
   lobby: {
-    highlight: '24-Hour Concierge · Sculptural Reception Atrium',
+    highlight: 'Front Desk Support · Sculpted Timber Reception Atrium',
     category: 'Room & Suite Stay',
     ctaText: 'Reserve Your Stay',
   },
   rooms: {
-    highlight: '18 Guest Rooms & Suites · 24-Hour Room Service',
+    highlight: 'Business Class Rooms & Suites · Check-In 12:00 PM',
     category: 'Room & Suite Stay',
-    ctaText: 'Check Room Availability',
+    ctaText: 'Enquire About Rooms',
   },
   banquet: {
-    highlight: '200 – 500 Guests · Indoor Air-Conditioned Venue',
+    highlight: 'Indoor Air-Conditioned Venue · Weddings & Events',
     category: 'Weddings & Banquet Hall',
     ctaText: 'Plan Your Event',
   },
   rooftop: {
-    highlight: 'Café Humming Hour · Open-Air Rooftop Lounge',
-    category: 'Dining & Rooftop Lounge',
-    ctaText: 'Reserve Rooftop Table',
+    highlight: 'Humming Hour Rooftop Café · Open-Air Pergolas',
+    category: 'Humming Hour Rooftop Café',
+    ctaText: 'Enquire About Rooftop Café',
   },
 };
 

@@ -1,15 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand, Pause, Play, X } from 'lucide-react';
-import { GALLERY_ITEMS, type GalleryItem } from '../data/hotelData';
+import { GALLERY_CATEGORIES, GALLERY_ITEMS, type GalleryItem } from '../data/hotelData';
 
-const CATEGORIES: Array<'All' | GalleryItem['category']> = [
-  'All',
-  'Architecture',
-  'Stay',
-  'Celebrations',
-  'Culinary',
-];
+const CATEGORIES = GALLERY_CATEGORIES;
 
 interface GalleryCardSlot {
   slotKey: string;
@@ -494,7 +488,7 @@ export function GallerySection() {
             <div className="flex items-center justify-between text-[#E8E0D2] border-b border-white/10 pb-4">
               <div className="flex items-baseline gap-4">
                 <span className="text-xs uppercase tracking-[0.18em] text-[#A58A61] tabular-nums">
-                  0{lightboxIndex + 1} / 0{visibleItems.length}
+                  {String(lightboxIndex + 1).padStart(2, '0')} / {String(visibleItems.length).padStart(2, '0')}
                 </span>
                 <span className="font-serif text-xl sm:text-2xl text-[#FFFFFF]">
                   {activeLightboxItem.title}

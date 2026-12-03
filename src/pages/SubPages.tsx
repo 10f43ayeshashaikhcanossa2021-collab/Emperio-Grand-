@@ -3,16 +3,17 @@ import { motion } from 'motion/react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import {
   ACCOMMODATION_SHOWCASE,
-  DINING_VENUES,
   HOTEL_CONTACT,
   HOTEL_IMAGES,
   HOSPITALITY_PILLARS,
+  HUMMING_HOUR_DETAILS,
   type EnquiryCategory,
 } from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
 import { RoomsSection } from '../components/RoomsSection';
 import { WeddingsSection } from '../components/WeddingsSection';
 import { DiningSection } from '../components/DiningSection';
+import { HummingHourSection } from '../components/HummingHourSection';
 import { GallerySection } from '../components/GallerySection';
 import { HospitalitySection } from '../components/HospitalitySection';
 import { EmperioAtelierSection } from '../components/EmperioAtelierSection';
@@ -47,40 +48,40 @@ export function StoryPage({ onOpenBooking }: PageProps) {
             <div className="aspect-[16/10] w-full overflow-hidden">
               <EditorialImage
                 src={HOTEL_IMAGES.exteriorFacade}
-                alt="Hotel Emperio Grand Lucknow real exterior facade illuminated at dusk"
+                alt="Hotel Emperio Grand & Banquet Hall illuminated exterior facade on Kanpur Road, Lucknow"
                 className="w-full h-full"
                 fallbackTitle="Hotel Emperio Grand"
               />
             </div>
             <p className="mt-3 text-xs font-serif italic text-[#786B5D]">
-              Hotel Emperio Grand &amp; Banquet Hall — Real Exterior Facade on Kanpur Road, Lucknow
+              Hotel Emperio Grand &amp; Banquet Hall — Kanpur Road, Sector B, Bargawan, LDA Colony, Lucknow
             </p>
           </div>
 
           <div className="lg:col-span-5 space-y-6 text-[15px] leading-[1.8] text-[#171714]/85">
             <p>
-              Located at Plot No. 16, Sector B, Bargawan, LDA Colony along Kanpur Road in Alambagh,{' '}
+              Located at {HOTEL_CONTACT.addressLine1}, {HOTEL_CONTACT.addressLine2},{' '}
               <strong className="font-medium text-[#171714]">
-                Hotel Emperio Grand &amp; Banquet Hall
+                {HOTEL_CONTACT.fullName}
               </strong>{' '}
-              was conceived as a welcoming address in Lucknow where boutique stays, milestone
-              celebrations, and late-evening rooftop dining coexist under one roof.
+              brings together Business Class Rooms and Suites, an air-conditioned indoor banquet
+              hall, and dedicated dining spaces under one address in Lucknow.
             </p>
             <p>
-              With 18 guest rooms and suites, a versatile indoor air-conditioned banquet hall
-              accommodating up to 500 guests, and Café Humming Hour high above the city street, the
-              property serves both local Lucknow families hosting landmark occasions and travellers
-              seeking reliable comfort near Krishna Nagar Metro Station.
+              From hosting wedding ceremonies, engagements, birthdays, and corporate conferences
+              inside the banquet hall to serving indoor courtyard meals at The Garnet Buffet and
+              open-air terrace evenings at Humming Hour Rooftop Café, our team focuses on
+              dependable, transparent hospitality.
             </p>
 
             <div className="pt-6 border-t border-[#171714]/15 space-y-3 text-sm">
               <p className="text-xs uppercase tracking-[0.16em] text-[#786B5D]">
-                Nearby Connectivity
+                Address &amp; Location Notes
               </p>
               <ul className="space-y-1.5">
                 {HOTEL_CONTACT.landmarks.map((landmark) => (
                   <li key={landmark} className="flex items-center gap-2 text-[#171714]">
-                    <MapPin className="w-3.5 h-3.5 text-[#A58A61]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#A58A61] shrink-0" />
                     <span>{landmark}</span>
                   </li>
                 ))}
@@ -90,7 +91,7 @@ export function StoryPage({ onOpenBooking }: PageProps) {
             <div className="pt-4">
               <button
                 type="button"
-                onClick={() => onOpenBooking('Room & Suite Stay', 'Enquire With Us')}
+                onClick={() => onOpenBooking('Room & Suite Stay', 'Plan Your Visit')}
                 className="inline-flex items-center gap-3 px-7 py-4 bg-[#171714] text-[#E8E0D2] text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[#A58A61] hover:text-[#171714] transition-colors cursor-pointer"
               >
                 <span>Plan Your Visit</span>
@@ -120,7 +121,7 @@ export function StayPage({ onOpenBooking }: PageProps) {
         <div className="absolute inset-0 opacity-35">
           <EditorialImage
             src={ACCOMMODATION_SHOWCASE[0].image}
-            alt="Restful hotel stay sanctuary"
+            alt="Business Class Room interior at Hotel Emperio Grand Lucknow"
             className="w-full h-full"
           />
         </div>
@@ -130,21 +131,21 @@ export function StayPage({ onOpenBooking }: PageProps) {
         />
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <p className="text-xs uppercase tracking-[0.22em] text-[#A58A61] mb-4">
-            Accommodation · 18 Rooms &amp; Suites
+            Accommodation · Business Class Rooms &amp; Suites
           </p>
           <h1 className="font-serif text-[clamp(2.5rem,4.5vw,4.2rem)] leading-[1.06] uppercase max-w-3xl">
-            Composed Rooms &amp; Suites in Alambagh
+            Business Class Rooms &amp; Suites in Alambagh
           </h1>
           <p className="mt-5 text-[#E8E0D2]/85 max-w-2xl text-base leading-relaxed">
-            Designed for quiet rest, productive business travel, and extended wedding family stays
-            with 24-hour room service and round-the-clock front desk care.
+            Designed for quiet rest, business travel, and wedding family stays on Kanpur Road with
+            12:00 PM check-in, 11:00 AM check-out, Wi-Fi connectivity, and 24-hour room service.
           </p>
         </div>
       </section>
 
       <RoomsSection
         onEnquireStay={(roomTitle) =>
-          onOpenBooking('Room & Suite Stay', roomTitle ? `Enquire — ${roomTitle}` : 'Book Stay')
+          onOpenBooking('Room & Suite Stay', roomTitle ? `Enquire — ${roomTitle}` : 'Room Stay Enquiry')
         }
       />
 
@@ -167,16 +168,16 @@ export function StayPage({ onOpenBooking }: PageProps) {
             </p>
             <p className="text-sm text-[#171714]/80 leading-relaxed">
               Primary guest must be at least 18 years of age. Valid government-issued photo ID
-              (Passport, Aadhaar, Driving License, or Voter ID) is required at check-in.
+              (Passport, Aadhaar, Driving License, or Voter ID) is required upon check-in.
             </p>
           </div>
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-[#786B5D] mb-2">
-              Property Notes
+              Reservations Desk
             </p>
             <p className="text-sm text-[#171714]/80 leading-relaxed">
-              Airport &amp; railway station transfer assistance, elevator access, on-site parking,
-              and 24/7 power backup are available for resident guests. Pets are not permitted.
+              Room sizes, bed configuration preferences, maximum occupancy, and daily tariffs are
+              confirmed directly by our front desk via enquiry or {HOTEL_CONTACT.phoneDisplay}.
             </p>
           </div>
         </div>
@@ -200,14 +201,14 @@ export function ExperiencesPage({ onOpenBooking }: PageProps) {
       <section className="pt-36 pb-20 sm:pt-44 sm:pb-24 bg-[#171714] text-[#FFFFFF]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <p className="text-xs uppercase tracking-[0.22em] text-[#A58A61] mb-4">
-            Experiences &amp; Facilities
+            Experiences &amp; Spaces
           </p>
           <h1 className="font-serif text-[clamp(2.5rem,4.5vw,4.2rem)] leading-[1.06] uppercase max-w-3xl">
             Hospitality Crafted Around Ease
           </h1>
           <p className="mt-5 text-[#E8E0D2]/80 max-w-2xl text-base leading-relaxed">
-            Whether arriving for an executive trip, a multi-generational celebration, or an evening
-            at our rooftop lounge, every essential facility is thoughtfully coordinated on-site.
+            Explore our reception atrium, guest rooms, indoor banquet hall, dining venues, and
+            on-site Emperio Makeup Studio located along Kanpur Road in Lucknow.
           </p>
           <div className="mt-8">
             <button
@@ -215,7 +216,7 @@ export function ExperiencesPage({ onOpenBooking }: PageProps) {
               onClick={() => onOpenBooking('General Enquiry', 'Concierge Enquiry')}
               className="inline-flex items-center gap-3 px-7 py-4 bg-[#A58A61] text-[#171714] text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[#E8E0D2] transition-colors cursor-pointer"
             >
-              <span>Speak With Concierge</span>
+              <span>Speak With Desk</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
@@ -282,8 +283,8 @@ export function DiningPage({ onOpenBooking }: PageProps) {
       <section className="relative pt-36 pb-20 sm:pt-44 sm:pb-24 bg-[#171714] text-[#FFFFFF] overflow-hidden">
         <div className="absolute inset-0 opacity-40">
           <EditorialImage
-            src={DINING_VENUES[0].image}
-            alt="Café Humming Hour rooftop evening dining"
+            src={HUMMING_HOUR_DETAILS.images.eveningTerrace}
+            alt={HUMMING_HOUR_DETAILS.imageAlts.eveningTerrace}
             className="w-full h-full"
           />
         </div>
@@ -293,27 +294,65 @@ export function DiningPage({ onOpenBooking }: PageProps) {
         />
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <p className="text-xs uppercase tracking-[0.22em] text-[#A58A61] mb-4">
-            Culinary, Nightlife &amp; Unlimited Buffet
+            Culinary &amp; Open-Air Seating
           </p>
           <h1 className="font-serif text-[clamp(2.5rem,4.5vw,4.2rem)] leading-[1.06] uppercase max-w-3xl">
-            Humming Hour Rooftop &amp; The Garnet Buffet
+            The Garnet Buffet &amp; Humming Hour Rooftop Café
           </h1>
           <p className="mt-5 text-[#E8E0D2]/85 max-w-2xl text-base leading-relaxed">
-            Late-night handcrafted cocktails, rooftop cabanas, and DJ music vibes at Humming Hour,
-            paired with 40+ unlimited vegetarian and non-vegetarian dishes at The Garnet Buffet.
+            Dine indoors or in the open-air courtyard at The Garnet Buffet with vegetarian and
+            non-vegetarian spreads, or spend unhurried hours upstairs at Humming Hour Rooftop Café.
           </p>
         </div>
       </section>
 
       <DiningSection
         onReserveTable={(venueName) =>
-          onOpenBooking(
-            venueName === 'The Garnet Buffet' ? 'The Garnet Buffet' : 'Dining & Rooftop Lounge',
-            venueName || 'Humming Hour & Garnet Buffet',
-          )
+          onOpenBooking('The Garnet Buffet', venueName || 'The Garnet Buffet & Restaurant')
+        }
+      />
+      <HummingHourSection
+        onEnquireRooftop={() =>
+          onOpenBooking('Humming Hour Rooftop Café', 'Humming Hour Rooftop Café')
         }
       />
       <EnquirySection defaultEnquiryType="Dining & Rooftop Lounge" />
+    </motion.main>
+  );
+}
+
+export function GalleryPage({ onOpenBooking }: PageProps) {
+  return (
+    <motion.main
+      id="main-content"
+      tabIndex={-1}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35 }}
+      className="pt-20 bg-[#141310] text-[#E8E0D2]"
+    >
+      <section className="py-12 sm:py-16 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 border-b border-white/10">
+        <p className="text-xs uppercase tracking-[0.22em] text-[#A58A61] mb-3">
+          Property Photography · Hotel Emperio Grand
+        </p>
+        <h1 className="font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[1.06] uppercase text-[#FFFFFF]">
+          Inside Emperio Grand Gallery
+        </h1>
+        <p className="mt-4 text-sm sm:text-base text-[#E8E0D2]/80 max-w-2xl leading-relaxed">
+          Browse real photographs across our hotel interiors, reception atrium, Business Class Rooms
+          and Suites, indoor banquet hall, wedding stage decorations, The Garnet Buffet restaurant,
+          and Humming Hour Rooftop Café.
+        </p>
+      </section>
+
+      <GallerySection />
+      <EnquirySection defaultEnquiryType="General Enquiry" />
+      <div className="sr-only">
+        <button type="button" onClick={() => onOpenBooking('General Enquiry', 'Book / Enquire')}>
+          Enquire
+        </button>
+      </div>
     </motion.main>
   );
 }

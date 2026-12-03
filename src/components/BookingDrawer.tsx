@@ -75,19 +75,34 @@ export function BookingDrawer({
               </div>
 
               <div className="py-8">
-                <EnquiryForm defaultEnquiryType={initialType} compact />
+                <EnquiryForm
+                  defaultEnquiryType={initialType}
+                  contextHeading={contextHeading}
+                  compact
+                />
               </div>
             </div>
 
             <div className="pt-6 border-t border-[#171714]/15 flex flex-wrap items-center justify-between gap-4 text-xs text-[#786B5D]">
-              <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#A58A61]" />
-                <a href={HOTEL_CONTACT.phoneHref} className="text-[#171714] font-medium tabular-nums">
-                  {HOTEL_CONTACT.phoneDisplay}
+              <div className="flex items-center gap-3">
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-[#A58A61]" />
+                  <a href={HOTEL_CONTACT.phoneHref} className="text-[#171714] font-medium tabular-nums">
+                    {HOTEL_CONTACT.phoneDisplay}
+                  </a>
+                </span>
+                <span aria-hidden="true">&middot;</span>
+                <a
+                  href={HOTEL_CONTACT.whatsappBaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#171714] underline decoration-[#A58A61] underline-offset-4 hover:text-[#A58A61]"
+                >
+                  WhatsApp Desk
                 </a>
               </div>
               <span className="tabular-nums">
-                Check-In {HOTEL_CONTACT.checkIn}
+                In {HOTEL_CONTACT.checkIn} · Out {HOTEL_CONTACT.checkOut}
               </span>
             </div>
           </motion.div>

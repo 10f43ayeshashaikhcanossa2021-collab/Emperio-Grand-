@@ -12,19 +12,19 @@ const PILLAR_PORTAL_IMAGES: Record<string, { src: string; alt: string; caption: 
     caption: '01 · 24-Hour Front Desk & Reception Atrium',
   },
   '02': {
-    src: HOTEL_IMAGES.loungeBar,
-    alt: 'Hotel Emperio Grand multi-cuisine dining and lounge service',
-    caption: '02 · Multi-Cuisine Catering & Lounge Service',
+    src: HOTEL_IMAGES.garnetBuffetIndoor,
+    alt: 'Hotel Emperio Grand indoor buffet dining and hospitality service',
+    caption: '02 · Banquet & Restaurant Catering',
   },
   '03': {
     src: HOTEL_IMAGES.exteriorFacade,
-    alt: 'Hotel Emperio Grand illuminated Kanpur Road entrance in Alambagh, Lucknow',
-    caption: '03 · Kanpur Road Access, Alambagh',
+    alt: 'Hotel Emperio Grand illuminated Kanpur Road entrance in Bargawan, LDA Colony, Lucknow',
+    caption: '03 · Plot No. 16, Kanpur Road Address',
   },
   '04': {
     src: HOTEL_IMAGES.banquetHall,
-    alt: 'Hotel Emperio Grand indoor banquet venue with dedicated security and valet arrival',
-    caption: '04 · Valet Arrival & 24/7 Power Backup',
+    alt: 'Hotel Emperio Grand indoor banquet hall and celebration spaces',
+    caption: '04 · Banquets, Rooms & On-Site Studio',
   },
 };
 
@@ -48,9 +48,9 @@ export function HospitalitySection() {
               Every Essential, Thoughtfully Arranged
             </h2>
             <p className="mt-6 text-[15px] leading-[1.75] text-[#171714]/80 max-w-md">
-              From round-the-clock reception care to in-house multi-cuisine catering and reliable
-              valet parking on Kanpur Road, Hotel Emperio Grand is built around unhurried guest
-              comfort.
+              From round-the-clock room service and clear check-in schedules to in-house banquet
+              catering on Kanpur Road, Hotel Emperio Grand focuses on attentive, dependable guest
+              hospitality.
             </p>
 
             <div className="mt-7 mb-9">
