@@ -190,14 +190,15 @@ export function SpatialPavilion3D({ onEnquireSpace }: SpatialPavilion3DProps) {
     window.addEventListener('resize', onResize);
 
     const isVisibleRef = { current: false };
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
+    timer.connect(document);
     let frameId = 0;
     let disposed = false;
 
     function scheduleNext() {
       if (disposed || !isVisibleRef.current || document.visibilityState === 'hidden') return;
       if (isSoftwareGl) {
-        afterDraw(tick);
+        afterDraw(() => tick());
       } else {
         frameId = requestAnimationFrame(tick);
       }
@@ -223,10 +224,11 @@ export function SpatialPavilion3D({ onEnquireSpace }: SpatialPavilion3DProps) {
       frameId = window.setTimeout(poll, 6);
     }
 
-    function tick() {
+    function tick(timestamp?: number) {
       if (disposed || !isVisibleRef.current || document.visibilityState === 'hidden') return;
-      const delta = Math.min(clock.getDelta(), 0.08);
-      const elapsed = clock.getElapsedTime();
+      timer.update(timestamp);
+      const delta = Math.min(timer.getDelta(), 0.08);
+      const elapsed = timer.getElapsed();
 
       if (!prefersReduced) {
         outerHalo.rotation.z = elapsed * 0.08;
@@ -266,7 +268,7 @@ export function SpatialPavilion3D({ onEnquireSpace }: SpatialPavilion3DProps) {
         const visible = entries.some((entry) => entry.isIntersecting);
         if (visible && !isVisibleRef.current) {
           isVisibleRef.current = true;
-          clock.getDelta();
+          timer.reset();
           scheduleNext();
         } else if (!visible) {
           isVisibleRef.current = false;
@@ -280,7 +282,7 @@ export function SpatialPavilion3D({ onEnquireSpace }: SpatialPavilion3DProps) {
 
     const onVisibility = () => {
       if (document.visibilityState === 'visible' && isVisibleRef.current) {
-        clock.getDelta();
+        timer.reset();
         scheduleNext();
       } else {
         cancelAnimationFrame(frameId);
@@ -295,6 +297,7 @@ export function SpatialPavilion3D({ onEnquireSpace }: SpatialPavilion3DProps) {
       document.removeEventListener('visibilitychange', onVisibility);
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
+      timer.dispose();
       canvas.removeEventListener('webglcontextlost', onLost);
       window.removeEventListener('resize', onResize);
       disposeSceneResources(scene);

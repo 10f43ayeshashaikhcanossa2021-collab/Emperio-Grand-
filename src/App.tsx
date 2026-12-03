@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, MotionConfig, motion, useScroll } from 'motion/react';
+import { MotionConfig, motion, useScroll } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BookingDrawer } from './components/BookingDrawer';
@@ -164,26 +164,24 @@ function AppShell() {
 
       <div className="flex-1">
         <Suspense fallback={<RouteFallback />}>
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<HomePage onOpenBooking={openBookingDrawer} />} />
-              <Route path="/our-story" element={<StoryPage onOpenBooking={openBookingDrawer} />} />
-              <Route path="/stay" element={<StayPage onOpenBooking={openBookingDrawer} />} />
-              <Route
-                path="/experiences"
-                element={<ExperiencesPage onOpenBooking={openBookingDrawer} />}
-              />
-              <Route
-                path="/weddings-events"
-                element={<WeddingsPage onOpenBooking={openBookingDrawer} />}
-              />
-              <Route path="/dining" element={<DiningPage onOpenBooking={openBookingDrawer} />} />
-              <Route path="/gallery" element={<GalleryPage onOpenBooking={openBookingDrawer} />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-              <Route path="*" element={<HomePage onOpenBooking={openBookingDrawer} />} />
-            </Routes>
-          </AnimatePresence>
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<HomePage onOpenBooking={openBookingDrawer} />} />
+            <Route path="/our-story" element={<StoryPage onOpenBooking={openBookingDrawer} />} />
+            <Route path="/stay" element={<StayPage onOpenBooking={openBookingDrawer} />} />
+            <Route
+              path="/experiences"
+              element={<ExperiencesPage onOpenBooking={openBookingDrawer} />}
+            />
+            <Route
+              path="/weddings-events"
+              element={<WeddingsPage onOpenBooking={openBookingDrawer} />}
+            />
+            <Route path="/dining" element={<DiningPage onOpenBooking={openBookingDrawer} />} />
+            <Route path="/gallery" element={<GalleryPage onOpenBooking={openBookingDrawer} />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="*" element={<HomePage onOpenBooking={openBookingDrawer} />} />
+          </Routes>
         </Suspense>
       </div>
 

@@ -479,8 +479,8 @@ function DecorArtwork({ kind, gid }: { kind: DecorKind; gid: string }) {
           {/* Specular left light facet */}
           <polygon points="30,27 30,89 21,77 13,49" fill={`url(#${gid}-cf)`} />
           {/* Sharp jewel facets */}
-          <polyline
-            points="13,49 47,49 M21,77 30,49 39,77 M30,27 30,89"
+          <path
+            d="M13 49L47 49M21 77L30 49L39 77M30 27L30 89"
             stroke="#FFFFFF"
             strokeOpacity="0.75"
             strokeWidth="0.85"

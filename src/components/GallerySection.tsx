@@ -52,6 +52,7 @@ export function GallerySection() {
   const isVisibleRef = useRef<boolean>(true);
   const dragStartRef = useRef<{ x: number; phase: number } | null>(null);
   const didDragRef = useRef<boolean>(false);
+  const stepRafRef = useRef<number>(0);
 
   // Respect prefers-reduced-motion dynamically
   useEffect(() => {
@@ -65,10 +66,11 @@ export function GallerySection() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Reset phase gently when switching filter tabs
+  // Reset phase and prune stale detached node refs when switching filter tabs
   useEffect(() => {
     phaseRef.current = 0;
-  }, [filter]);
+    cardRefs.current.length = ringSlots.length;
+  }, [filter, ringSlots.length]);
 
   const layoutRing = useCallback(() => {
     const stage = stageRef.current;
@@ -91,7 +93,7 @@ export function GallerySection() {
 
     for (let i = 0; i < count; i++) {
       const node = cardRefs.current[i];
-      if (!node) continue;
+      if (!node || !node.isConnected) continue;
 
       // Shortest signed wrapped offset around the ring in card-index units
       let diff = (i - phaseRef.current) % count;
@@ -171,6 +173,7 @@ export function GallerySection() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      cancelAnimationFrame(stepRafRef.current);
       observer.disconnect();
       window.removeEventListener('resize', onResize);
     };
@@ -179,21 +182,23 @@ export function GallerySection() {
   const stepCarousel = (delta: number) => {
     const count = ringSlots.length;
     if (count === 0) return;
+    cancelAnimationFrame(stepRafRef.current);
     const startPhase = phaseRef.current;
     const targetPhase = startPhase + delta;
     const startTime = performance.now();
     const duration = 520;
 
     const animateStep = (now: number) => {
+      if (!stageRef.current || !stageRef.current.isConnected) return;
       const t = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
       phaseRef.current = (startPhase + (targetPhase - startPhase) * eased + count) % count;
       layoutRing();
       if (t < 1) {
-        requestAnimationFrame(animateStep);
+        stepRafRef.current = requestAnimationFrame(animateStep);
       }
     };
-    requestAnimationFrame(animateStep);
+    stepRafRef.current = requestAnimationFrame(animateStep);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
