@@ -1,0 +1,8 @@
+{
+  "name": "Hotel Emperio Grand & Banquet Hall",
+  "description": "Discover Hotel Emperio Grand & Banquet Hall in Lucknow. Luxury stays, grand weddings and celebrations, and rooftop dining at Café Humming Hour.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
